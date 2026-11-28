@@ -837,6 +837,8 @@ export const ui: Record<string, L> = {
     en: "Most of the code is proprietary — below are write-ups, numbers and screenshots.",
   },
   cvLink: { pl: "CV (PDF)", en: "Résumé (PDF)" },
+  /** linijka na obrazku podglądu linku do strony głównej (opengraph-image.tsx) — jak w opisie strony */
+  ogTagline: { pl: "Opisy projektów, liczby i zrzuty ekranu", en: "Project write-ups, numbers and screenshots" },
   backToIndex: { pl: "Wszystkie projekty", en: "All projects" },
   role: { pl: "Rola", en: "Role" },
   stack: { pl: "Technologie", en: "Stack" },

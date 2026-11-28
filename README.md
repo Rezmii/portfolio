@@ -1,8 +1,8 @@
 # Portfolio — Bartosz Rezmer
 
-A bilingual portfolio site: case studies of the systems I build for an accessibility-audit company, plus one project of my own. Most of that code is closed-source, so the site shows what can be shown — context, decisions, numbers and screenshots.
+A bilingual portfolio site: case studies of the systems I build for an accessibility-audit company and its clients. Most of that code is closed-source, so the site shows what can be shown — context, decisions, numbers and screenshots.
 
-**Live:** [portfolio-seven-mocha-34.vercel.app](https://portfolio-seven-mocha-34.vercel.app)
+**Live:** [portfolio.brezit.pl](https://portfolio.brezit.pl)
 
 ![Home page: header, intro and the project index](public/preview.webp)
 
@@ -17,7 +17,7 @@ A portfolio for someone whose work sits behind a login is a writing problem befo
 - **Tailwind CSS 4** — the design system lives as custom properties in `src/app/globals.css`
 - Five production dependencies in total. The gallery and the full-screen image viewer are written from scratch, without a lightbox library.
 
-Every page is statically generated: two languages × five projects, plus the two index pages.
+Every page is statically generated: two languages × four projects, plus the two index pages. Each one has its own canonical URL and a link-preview image (LinkedIn, messengers), also generated at build time from the same content as the page.
 
 ## Running it
 
@@ -39,7 +39,7 @@ One variable, and it is optional:
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Base URL for canonical links and metadata | `https://bartoszrezmer.pl` |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for canonical links, metadata and link-preview images | `https://portfolio.brezit.pl` |
 
 Nothing else is needed. There is no database, no API and no CMS.
 
@@ -49,15 +49,21 @@ Nothing else is needed. There is no database, no API and no CMS.
 src/
   app/
     [locale]/
-      layout.tsx              # fonts, <html lang>, metadata
+      layout.tsx              # fonts, <html lang>, metadata, canonical URL
+      opengraph-image.tsx     # link-preview image for the home page
       page.tsx                # home: header + project index
-      project/[id]/page.tsx   # case study: metrics, body, gallery
+      project/[id]/
+        page.tsx              # case study: metrics, body, gallery
+        opengraph-image.tsx   # link-preview image for a project
     globals.css               # design tokens
   components/
     gallery.tsx               # thumbnail grid + full-screen viewer
     locale-switch.tsx         # language switch
+    og-card.tsx               # layout of the link-preview images (1200×630)
   data/
     portfolio.ts              # <- all content; the only file to edit
+  lib/
+    site.ts                   # site URL (NEXT_PUBLIC_SITE_URL)
 public/
   projects/<project>/*.webp   # screenshots
   cv.pdf, cv-en.pdf, avatar.jpg

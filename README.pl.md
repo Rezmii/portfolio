@@ -1,8 +1,8 @@
 # Portfolio — Bartosz Rezmer
 
-Strona z opisami projektów, nad którymi pracowałem: systemy audytowe, aplikacja mobilna do pracy w terenie i narzędzie doboru produktów oparte o RAG. Kod większości z nich jest zamknięty, więc portfolio pokazuje to, co pokazać można — kontekst, decyzje, liczby i zrzuty ekranu.
+Strona z opisami projektów, nad którymi pracowałem: systemy audytowe (w tym aplikacja mobilna do pracy w terenie), panel izby gospodarczej i sklep B2B hurtowni. Kod większości z nich jest zamknięty, więc portfolio pokazuje to, co pokazać można — kontekst, decyzje, liczby i zrzuty ekranu.
 
-**Na żywo:** [portfolio-seven-mocha-34.vercel.app](https://portfolio-seven-mocha-34.vercel.app)
+**Na żywo:** [portfolio.brezit.pl](https://portfolio.brezit.pl)
 
 ## Jak to jest zbudowane
 
@@ -11,7 +11,7 @@ Strona z opisami projektów, nad którymi pracowałem: systemy audytowe, aplikac
 - **TypeScript**
 - Pięć zależności produkcyjnych łącznie. Galeria i podgląd zdjęć są napisane od zera, bez zewnętrznej biblioteki lightboxa.
 
-Strony są generowane statycznie: dwa języki × pięć projektów plus dwie strony główne.
+Strony są generowane statycznie: dwa języki × cztery projekty plus dwie strony główne. Każda ma własny adres kanoniczny i obrazek podglądu linku (LinkedIn, komunikatory), też tworzony przy budowaniu — z tej samej treści co strona.
 
 ## Dwujęzyczność
 
@@ -25,15 +25,21 @@ Cała treść w obu językach leży w jednym pliku: **`src/data/portfolio.ts`**.
 src/
   app/
     [locale]/
-      layout.tsx              # kroje pisma, <html lang>, metadane
+      layout.tsx              # kroje pisma, <html lang>, metadane, adres kanoniczny
+      opengraph-image.tsx     # obrazek podglądu linku do strony głównej
       page.tsx                # strona główna: nagłówek + indeks projektów
-      project/[id]/page.tsx   # case study: liczby, opis, galeria
+      project/[id]/
+        page.tsx              # case study: liczby, opis, galeria
+        opengraph-image.tsx   # obrazek podglądu linku do projektu
     globals.css               # zmienne systemu projektowego
   components/
     gallery.tsx               # siatka miniatur + podgląd pełnoekranowy
     locale-switch.tsx         # przełącznik języka
+    og-card.tsx               # wygląd obrazków podglądu linków (1200×630)
   data/
     portfolio.ts              # ← cała treść, jedyny plik do edycji przy zmianach
+  lib/
+    site.ts                   # adres strony (NEXT_PUBLIC_SITE_URL)
 public/
   projects/<projekt>/*.webp   # zrzuty ekranu
   cv.pdf, cv-en.pdf
@@ -73,3 +79,5 @@ npm run dev
 ```bash
 npm run build
 ```
+
+Adres strony, od którego liczą się adresy kanoniczne i adresy obrazków podglądu, ustawia zmienna `NEXT_PUBLIC_SITE_URL` (domyślnie `https://portfolio.brezit.pl`). Innych zmiennych nie ma.

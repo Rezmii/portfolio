@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -16,14 +17,33 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string; id: string }>;
-}) {
+}): Promise<Metadata> {
   const { locale, id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return {};
   const l = locale as Locale;
+  const title = `${project.title[l]} — Bartosz Rezmer`;
+  const description = project.summary[l];
+  const path = (lang: Locale) => `/${lang}/project/${project.id}`;
   return {
-    title: `${project.title[l]} — Bartosz Rezmer`,
-    description: project.summary[l],
+    title,
+    description,
+    /* własny adres kanoniczny — bez tego strona projektu dziedziczyła z layoutu adres strony głównej (/pl),
+       czyli wyszukiwarka brała ją za kopię strony głównej */
+    alternates: {
+      canonical: path(l),
+      languages: { pl: path("pl"), en: path("en") },
+    },
+    /* własne openGraph zastępuje to z layoutu w całości; obrazek — opengraph-image.tsx obok */
+    openGraph: {
+      type: "article",
+      url: path(l),
+      siteName: "Bartosz Rezmer",
+      locale: l === "pl" ? "pl_PL" : "en_US",
+      title,
+      description,
+    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
