@@ -4,8 +4,8 @@ import { OG_SIZE, ogCard } from "@/components/og-card";
 import { personalInfo, ui, type Locale } from "@/data/portfolio";
 import { SITE_HOST } from "@/lib/site";
 
-// Podgląd linku do strony głównej (/pl, /en): imię i nazwisko, rola, linijka o zawartości i zdjęcie — te same teksty
-// co na stronie. LinkedIn bez obrazka podglądu odrzucał link w „Wyróżnionych” (08.2026).
+// Podgląd linku do strony głównej (/pl, /en) w układzie jej nagłówka: imię i nazwisko, rola, linijka o zawartości
+// i zdjęcie — te same teksty co na stronie. LinkedIn bez obrazka podglądu odrzucał link w „Wyróżnionych” (08.2026).
 
 export const alt = `${personalInfo.name} — ${personalInfo.role.pl}`;
 export const size = OG_SIZE;
@@ -22,9 +22,12 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const l = (locale === "en" ? "en" : "pl") as Locale;
   const avatar = await readFile(join(process.cwd(), "public", personalInfo.avatarUrl));
   return ogCard({
-    kicker: SITE_HOST,
+    label: "Portfolio",
+    site: SITE_HOST,
     title: personalInfo.name,
-    lines: [personalInfo.role[l], ui.ogTagline[l]],
+    titleSize: 100,
+    role: personalInfo.role[l],
+    lines: [ui.ogTagline[l]],
     photo: `data:image/jpeg;base64,${avatar.toString("base64")}`,
   });
 }

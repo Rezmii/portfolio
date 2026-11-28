@@ -1,16 +1,22 @@
 import { ImageResponse } from "next/og";
 
-/* Obrazek podglądu linku (Open Graph) w wyglądzie strony: papier, czerń, rudy akcent, Newsreader w tytule
-   i IBM Plex Sans w tekście. Domyślny krój obrazków nie ma polskich liter (ą, ę, ż…), dlatego kroje strony pobieramy
-   z Google Fonts przy budowaniu — tylko ze znakami, które są na obrazku. */
+/* Obrazek podglądu linku (Open Graph) w układzie strony (globals.css, src/app/[locale]/page.tsx): papier z siatką
+   milimetrową u góry, pasek z etykietą w kroju maszynowym, tytuł w Newsreaderze, rola i podpisy liczb w IBM Plex
+   Mono wersalikami, zdjęcie 4:5 w ramce jak w nagłówku strony. Linie, oczka siatki i odstępy są dwa razy większe
+   niż na stronie, bo obrazek ma 1200 px szerokości, a LinkedIn i komunikatory pokazują go mniej więcej o połowę
+   mniejszy. Domyślny krój obrazków nie ma polskich liter (ą, ę, ż…), dlatego kroje strony pobieramy z Google Fonts
+   przy budowaniu — tylko ze znakami, które są na obrazku. */
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
+/* barwy z @theme w src/app/globals.css */
 const COLORS = {
   paper: "#f5f2eb",
   ink: "#17191d",
   inkSoft: "#575c66",
+  inkFaint: "#8e939e",
   rule: "#dad4c6",
+  ruleSoft: "#e6e1d5",
   accent: "#b4462a",
 };
 
@@ -22,20 +28,40 @@ async function googleFont(family: string, weight: number, text: string): Promise
   return (await fetch(file)).arrayBuffer();
 }
 
-/** karta podglądu: mały nadtytuł, duży tytuł, linijki tekstu, opcjonalnie zdjęcie po prawej */
+export type OgMetric = { value: string; label: string };
+
+/** karta podglądu: pasek u góry (etykieta i adres strony), nagłówek jak na stronie, opcjonalnie liczby i zdjęcie */
 export async function ogCard({
-  kicker,
+  label,
+  site,
   title,
-  lines,
+  titleSize,
+  role,
+  lines = [],
+  metrics = [],
   photo,
 }: {
-  kicker: string;
+  /** lewa strona paska, wersalikami */
+  label: string;
+  /** prawa strona paska — adres strony */
+  site: string;
   title: string;
-  lines: string[];
+  titleSize: number;
+  /** pod tytułem, wersalikami w kolorze akcentu */
+  role?: string;
+  lines?: string[];
+  metrics?: OgMetric[];
+  /** zdjęcie jako adres data: */
   photo?: string;
 }) {
-  const text = [kicker, title, ...lines].join(" ");
-  const [display, sans] = await Promise.all([googleFont("Newsreader", 500, text), googleFont("IBM Plex Sans", 500, text)]);
+  const text = [label, site, title, role ?? "", ...lines, ...metrics.flatMap((metric) => [metric.value, metric.label])].join(" ");
+  /* wersaliki rysuje textTransform, więc w wycinku kroju muszą być też wielkie litery */
+  const glyphs = text + text.toLocaleUpperCase("pl");
+  const [display, sans, mono] = await Promise.all([
+    googleFont("Newsreader", 400, glyphs),
+    googleFont("IBM Plex Sans", 400, glyphs),
+    googleFont("IBM Plex Mono", 400, glyphs),
+  ]);
 
   return new ImageResponse(
     (
@@ -44,44 +70,144 @@ export async function ogCard({
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
+          flexDirection: "column",
+          position: "relative",
           background: COLORS.paper,
-          padding: "64px 72px",
-          fontFamily: "Plex",
-          borderTop: `10px solid ${COLORS.accent}`,
+          fontFamily: "Plex Sans",
+          color: COLORS.ink,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%", flex: 1 }}>
-          <div style={{ display: "flex", fontSize: 26, color: COLORS.accent, letterSpacing: 1 }}>{kicker}</div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: title.length > 30 ? 64 : 84, lineHeight: 1.08, color: COLORS.ink }}>
+        {/* siatka milimetrowa jak .blueprint-grid na stronie: zanika ku dołowi */}
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: OG_SIZE.width,
+            height: OG_SIZE.height,
+            backgroundImage: `linear-gradient(to right, ${COLORS.ruleSoft} 2px, transparent 2px), linear-gradient(to bottom, ${COLORS.ruleSoft} 2px, transparent 2px)`,
+            backgroundSize: "64px 64px",
+            maskImage: "linear-gradient(to bottom, black 0%, transparent 85%)",
+          }}
+        />
+
+        {/* pasek górny jak na stronie: etykieta po lewej, adres po prawej, cienka linia pod spodem */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            height: 92,
+            margin: "0 72px",
+            borderBottom: `2px solid ${COLORS.ruleSoft}`,
+            fontFamily: "Plex Mono",
+            fontSize: 20,
+            color: COLORS.inkFaint,
+          }}
+        >
+          <div style={{ display: "flex", textTransform: "uppercase", letterSpacing: 3 }}>{label}</div>
+          <div style={{ display: "flex", letterSpacing: 1 }}>{site}</div>
+        </div>
+
+        <div style={{ display: "flex", flex: 1, alignItems: "center", padding: "0 72px" }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div
+              style={{
+                display: "flex",
+                fontFamily: "Newsreader",
+                fontSize: titleSize,
+                lineHeight: 1.04,
+                letterSpacing: -titleSize * 0.02,
+                color: COLORS.ink,
+              }}
+            >
               {title}
             </div>
+            {role ? (
+              <div
+                style={{
+                  display: "flex",
+                  marginTop: 20,
+                  fontFamily: "Plex Mono",
+                  fontSize: 26,
+                  letterSpacing: 5,
+                  textTransform: "uppercase",
+                  color: COLORS.accent,
+                }}
+              >
+                {role}
+              </div>
+            ) : null}
             {lines.map((line) => (
-              <div key={line} style={{ display: "flex", fontSize: 32, lineHeight: 1.35, color: COLORS.inkSoft, marginTop: 20 }}>
+              <div
+                key={line}
+                style={{ display: "flex", marginTop: role ? 36 : 22, fontSize: 27, lineHeight: 1.45, color: COLORS.inkSoft }}
+              >
                 {line}
               </div>
             ))}
+            {metrics.length > 0 ? (
+              <div style={{ display: "flex", marginTop: 34 }}>
+                {metrics.map((metric) => (
+                  <div
+                    key={metric.value + metric.label}
+                    style={{ display: "flex", flexDirection: "column", width: 320, marginRight: 32 }}
+                  >
+                    <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: 50, lineHeight: 1, color: COLORS.accent }}>
+                      {metric.value}
+                    </div>
+                    <div
+                      style={{
+                        display: "flex",
+                        marginTop: 12,
+                        fontFamily: "Plex Mono",
+                        fontSize: 18,
+                        lineHeight: 1.35,
+                        letterSpacing: 1.5,
+                        textTransform: "uppercase",
+                        color: COLORS.inkFaint,
+                      }}
+                    >
+                      {metric.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
-          <div style={{ display: "flex", width: 120, height: 4, background: COLORS.rule }} />
+
+          {photo ? (
+            /* zdjęcie 4:5 przycięte od góry, lekko odbarwione, w ramce odsuniętej od zdjęcia — jak w nagłówku strony */
+            <div style={{ display: "flex", position: "relative", width: 256, height: 320, marginLeft: 72 }}>
+              <div
+                style={{
+                  position: "absolute",
+                  top: -16,
+                  left: -16,
+                  width: 288,
+                  height: 352,
+                  border: `2px solid ${COLORS.rule}`,
+                }}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renderuje zwykły <img> */}
+              <img
+                src={photo}
+                alt=""
+                width={256}
+                height={320}
+                style={{ objectFit: "cover", objectPosition: "top", filter: "grayscale(35%)" }}
+              />
+            </div>
+          ) : null}
         </div>
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element -- ImageResponse renderuje zwykły <img>
-          <img
-            src={photo}
-            alt=""
-            width={300}
-            height={300}
-            style={{ borderRadius: 150, marginLeft: 56, border: `6px solid ${COLORS.rule}` }}
-          />
-        ) : null}
       </div>
     ),
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Newsreader", data: display, style: "normal", weight: 500 },
-        { name: "Plex", data: sans, style: "normal", weight: 500 },
+        { name: "Newsreader", data: display, style: "normal", weight: 400 },
+        { name: "Plex Sans", data: sans, style: "normal", weight: 400 },
+        { name: "Plex Mono", data: mono, style: "normal", weight: 400 },
       ],
     },
   );
