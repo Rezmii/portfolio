@@ -28,6 +28,8 @@ export interface Project {
   /** Case study w markdownie: punkt wyjścia, co zbudowałem, efekt. */
   body: L;
   images: ProjectImage[];
+  /** Podpis nad galerią — np. że zrzuty są z wersji demo z przykładowymi danymi. */
+  imagesNote?: L;
   liveUrl?: string;
   /** true = da się kliknąć i użyć bez logowania */
   liveIsOpen?: boolean;
@@ -64,24 +66,24 @@ export const projects: Project[] = [
     ],
     metrics: [
       {
-        value: "69",
+        value: "100+",
         label: {
-          pl: "audytów w pierwszym roku",
-          en: "audits in the first year",
+          pl: "audytów budynków z raportem w Nautilu",
+          en: "building audits with a report at Nautil",
         },
       },
       {
-        value: "34",
+        value: "36",
         label: {
-          pl: "z nich wykonał klient zewnętrzny",
-          en: "of them run by the external client",
+          pl: "audytów u klienta zewnętrznego",
+          en: "audits at the external client",
         },
       },
       {
-        value: "5",
+        value: "15 000+",
         label: {
-          pl: "płatnych stanowisk u klienta",
-          en: "paid seats at the client",
+          pl: "ocenionych wymogów",
+          en: "requirements rated",
         },
       },
       {
@@ -108,9 +110,11 @@ System składa się z trzech osobnych aplikacji, które razem obsługują cały 
 
 **Wielu klientów z jednej bazy kodu.** Kolorystyka, typografia, limity i uprawnienia pochodzą z konfiguracji, nie z osobnych gałęzi. Kolejnego klienta podłącza się ustawieniami. Konto audytora jest przypisane do urządzenia, żeby jeden dostęp nie krążył po firmie.
 
+**Raport i plan likwidacji barier.** Po wysłaniu audytu serwer składa raport w Wordzie — stronę tytułową, tabele ocen z numeracją punktów, zdjęcia i zalecenia — i odkłada go na współdzielony dysk. Poprawki robi się w panelu, a raport generuje od nowa. Z niespełnionych wymogów powstaje też harmonogram likwidacji barier w arkuszu: działania, priorytety i szacunkowe koszty proponuje model AI na podstawie zaleceń z szablonu, a audytor je sprawdza.
+
 ### Efekt
 
-Utrata danych przestała się zdarzać. System obsługuje zespół Nautila i pracowników klienta zewnętrznego, który płaci za wdrożenie, abonament i stanowiska — w ustaleniu tego modelu brałem udział.
+Utrata danych przestała się zdarzać. Od maja 2026 Nautil robi w systemie swoje audyty budynków: do listopada 2026 ponad 100 z gotowym raportem, ponad 15 000 ocenionych wymogów i ponad 8000 zdjęć. Klient zewnętrzny korzysta z niego od marca 2026 we własnej instalacji i pod własną marką — w listopadzie 2026 miał 36 audytów i czterech audytorów z własnymi kontami. Płaci za wdrożenie, abonament i stanowiska; w ustaleniu tego modelu brałem udział.
 `,
       en: `
 ### Starting point
@@ -127,76 +131,68 @@ The system is three separate applications covering the full cycle: collecting da
 
 **Several clients from one codebase.** Colours, typography, limits and permissions come from configuration rather than separate branches. Adding another client is a matter of settings. An auditor account is bound to a device, so a single login does not circulate around the company.
 
+**The report and the barrier removal plan.** Once an audit is sent, the server assembles a Word report — title page, rating tables with numbered points, photos and recommendations — and puts it on a shared drive. Corrections are made in the panel and the report is generated again. Unmet requirements also produce a barrier removal schedule as a spreadsheet: an AI model proposes the actions, priorities and estimated costs from the template's recommendations, and the auditor reviews them.
+
 ### Outcome
 
-Data loss stopped happening. The system serves the Nautil team and the staff of an external client who pays an implementation fee, a subscription and per-seat licences — I took part in setting that model.
+Data loss stopped happening. Since May 2026 Nautil has run its own building audits in the system: by November 2026, over 100 with a finished report, over 15,000 requirements rated and over 8,000 photos. The external client has used it since March 2026 in its own installation, under its own brand — by November 2026 it had 36 audits and four auditors with their own accounts. It pays an implementation fee, a subscription and per-seat licences; I took part in setting that model.
 `,
     },
     images: [
       {
-        src: "/projects/panelarch/panel-1.webp",
+        src: "/projects/audyty-architektoniczne/mobile-app.jpg",
         caption: {
-          pl: "Pulpit panelu: liczba audytów, wykres w czasie, statusy synchronizacji z aplikacją mobilną i użycie szablonów.",
-          en: "The panel dashboard: audit counts, a chart over time, sync status with the mobile app and template usage.",
+          pl: "Aplikacja na telefon: kokpit z licznikiem audytów z licencji i audytem w toku, kategoria ze zdjęciami i przyciskiem do sklonowania obszaru, ocena wymogu ze standardowym zaleceniem z normy i pomiarem audytora.",
+          en: "The phone app: the dashboard with the licence's audit counter and the audit in progress, a category with photos and a button to clone the area, and a requirement rated with the standard recommendation from the norm and the auditor's measurement.",
         },
       },
       {
-        src: "/projects/panelarch/panel-2.webp",
+        src: "/projects/audyty-architektoniczne/dashboard.webp",
         caption: {
-          pl: "Zestawienie wymogów najczęściej ocenianych jako niespełnione — liczone w poprzek wszystkich audytów, nie w pojedynczym raporcie.",
-          en: "A breakdown of the requirements most often marked as not met — computed across all audits, not within a single report.",
+          pl: "Pulpit panelu: liczba audytów, audyty w bieżącym miesiącu i te z błędem generowania raportu, wykres z ostatnich dwunastu miesięcy i użycie szablonów.",
+          en: "The panel dashboard: audit counts, audits this month and those with a report generation error, a twelve-month chart and template usage.",
         },
       },
       {
-        src: "/projects/panelarch/panel-3.webp",
+        src: "/projects/audyty-architektoniczne/audit-list.webp",
         caption: {
-          pl: "Lista audytów z wyszukiwaniem, filtrami i sortowaniem. Nazwy budynków i adresy zamazane — to dane klienta.",
-          en: "The audit list with search, filters and sorting. Building names and addresses are blurred — that is client data.",
+          pl: "Lista audytów z wyszukiwaniem po budynku, adresie, autorze i szablonie oraz statusem synchronizacji z aplikacją.",
+          en: "The audit list, searchable by building, address, author and template, with the sync status from the app.",
         },
       },
       {
-        src: "/projects/panelarch/panel-8.webp",
+        src: "/projects/audyty-architektoniczne/audit-categories.webp",
         caption: {
-          pl: "Wnętrze audytu: dwadzieścia kategorii, każda z własnym postępem, zdjęciami z terenu i numerem pozycji w raporcie. Zdjęcia audytowanego budynku zamazane.",
-          en: "Inside an audit: twenty categories, each with its own progress, photos from the site and its position in the report. Photos of the audited building are blurred.",
+          pl: "Poprawki w audycie: kategorie z postępem ocen, zdjęciami i numerem punktu w raporcie. Ocenę, komentarz albo zdjęcie poprawia się tutaj, a raport generuje od nowa.",
+          en: "Corrections in an audit: categories with rating progress, photos and their point number in the report. A rating, comment or photo is corrected here and the report is generated again.",
         },
       },
       {
-        src: "/projects/panelarch/panel-9.webp",
+        src: "/projects/audyty-architektoniczne/report.webp",
         caption: {
-          pl: "Pojedynczy wymóg: ocena TAK / NIE / N-D, komentarz audytora i klasyfikacja. Postęp kategorii przelicza się na bieżąco, a zapis idzie automatycznie.",
-          en: "A single requirement: a YES / NO / N-A verdict, the auditor's comment and a classification. Category progress recalculates as you go and saving is automatic.",
+          pl: "Zakładka raportu: plik Worda na współdzielonym dysku, ostrzeżenie o nieocenionych wymogach, wybór oprawy dokumentu, ponowne generowanie i harmonogram likwidacji barier.",
+          en: "The report tab: the Word file on a shared drive, a warning about unrated requirements, the choice of document layout, regeneration and the barrier removal schedule.",
         },
       },
       {
-        src: "/projects/panelarch/panel-4.webp",
+        src: "/projects/audyty-architektoniczne/template-editor.webp",
         caption: {
-          pl: "Szablony audytów. Każdy to osobna struktura kategorii, podkategorii i wymogów — najobszerniejszy ma ich 325.",
-          en: "Audit templates. Each is its own structure of categories, subcategories and requirements — the largest holds 325.",
+          pl: "Edytor szablonu budynku: kategorie, podkategorie i wymogi, a przy wymogu zalecenie, jego typ, kosztowność, czas i grupy osób, których bariera dotyczy.",
+          en: "The building template editor: categories, subcategories and requirements, each with a recommendation, its type, cost, time and the groups of people the barrier affects.",
         },
       },
       {
-        src: "/projects/panelarch/panel-5.webp",
+        src: "/projects/audyty-architektoniczne/barrier-schedule.webp",
         caption: {
-          pl: "Licencje klientów: okres kontraktu, liczba audytorów i miesięczny limit audytów. Nazwa klienta zamazana.",
-          en: "Client licences: contract period, number of auditors and a monthly audit limit. The client name is blurred.",
-        },
-      },
-      {
-        src: "/projects/panelarch/panel-6.webp",
-        caption: {
-          pl: "Szczegóły licencji: kontrakt, zakładki z audytorami i historią, oraz limity — audyty na miesiąc i rok, regeneracje raportu, zdjęcia na wymóg. Egzekwuje je wyzwalacz w bazie klienta.",
-          en: "Licence detail: the contract, tabs for auditors and history, and the caps — audits per month and year, report regenerations, photos per requirement. A trigger in the client's database enforces them.",
-        },
-      },
-      {
-        src: "/projects/panelarch/panel-7.webp",
-        caption: {
-          pl: "Ustawienia audytora i domyślne szablony Worda używane przy generowaniu raportu — także dla audytów przysłanych z aplikacji mobilnej.",
-          en: "Auditor settings and the default Word templates used when generating a report — including for audits sent in from the mobile app.",
+          pl: "Harmonogram likwidacji barier w arkuszu: działania z priorytetem, szacunkowym kosztem i dostępem alternatywnym. Działania i kwoty proponuje model AI na podstawie zaleceń z szablonu, a audytor je sprawdza.",
+          en: "The barrier removal schedule as a spreadsheet: actions with a priority, an estimated cost and alternative access. An AI model proposes the actions and amounts from the template's recommendations, and the auditor reviews them.",
         },
       },
     ],
+    imagesNote: {
+      pl: "Zrzuty z wersji demonstracyjnej, z przykładowymi danymi.",
+      en: "Screenshots from the demo version, with sample data.",
+    },
     liveUrl: "https://panelarch.nautil.pl",
     repoIsPrivate: true,
   },
@@ -227,6 +223,7 @@ Data loss stopped happening. The system serves the Nautil team and the staff of 
       "Gemini",
       "Sentry",
       "Jest",
+      "axe-core",
     ],
     metrics: [
       {
@@ -237,10 +234,10 @@ Data loss stopped happening. The system serves the Nautil team and the staff of 
         },
       },
       {
-        value: "12",
+        value: "8",
         label: {
-          pl: "audytorów pracuje w systemie",
-          en: "auditors work in the system",
+          pl: "audytorów pracuje w panelu na co dzień",
+          en: "auditors work in the panel day to day",
         },
       },
       {
@@ -271,9 +268,11 @@ Aplikację webową, która przejęła cały proces: 103 endpointy, 24 modele dan
 
 **Dokumenty.** Raporty DOCX, arkusze, dokumenty VPAT, ocena deklaracji dostępności i sprawdzanie, czy zakres raportu pokrywa się z zakresem umowy. Kryteria WCAG 2.1 i 2.2 oraz EN 301 549.
 
+**Od skanu do reaudytu.** Skaner axe-core sprawdza wybrane podstrony na serwerze, a do audytu trafiają tylko znaleziska zatwierdzone przez audytora. Audytować można też aplikacje mobilne i pliki: PDF panel sprawdza wstępnie w przeglądarce, łącznie z warunkami PDF/UA, bez wysyłania pliku na serwer. Reaudyt porównuje wynik z poprzednim audytem, a klient w swoim panelu zadaje pytania przy konkretnym błędzie i oznacza naprawy.
+
 ### Efekt
 
-Czas generowania raportu spadł z dwudziestu minut do pięciu. Przy 234 audytach w pierwszym roku to około 58 godzin pracy audytorów, które wróciły do zespołu.
+Czas generowania raportu spadł z dwudziestu minut do pięciu. Przy 234 audytach w pierwszym roku to około 58 godzin pracy audytorów, które wróciły do zespołu. W listopadzie 2026 w panelu pracowało ośmiu audytorów i było w nim 261 audytów — 194 stron internetowych i 67 aplikacji mobilnych — z ponad 6900 opisanymi błędami i ponad 120 ocenionymi deklaracjami dostępności. Nautil oferuje ten sam panel innym zespołom audytorskim jako Nautil Control.
 `,
       en: `
 ### Starting point
@@ -290,118 +289,61 @@ A web application that took over the whole process: 103 API endpoints, 24 data m
 
 **Documents.** DOCX reports, spreadsheets, VPAT documents, accessibility statement assessment, and checking that the report scope matches the contract scope. WCAG 2.1 and 2.2 criteria, and EN 301 549.
 
+**From scan to re-audit.** An axe-core scanner checks selected subpages on the server, and only findings the auditor approves go into the audit. Mobile apps and files can be audited too: the panel pre-checks a PDF in the browser, including the PDF/UA conditions, without sending the file to the server. A re-audit compares the result with the previous audit, and the client asks questions about a specific error and marks fixes in their own panel.
+
 ### Outcome
 
-Report generation dropped from twenty minutes to five. Across 234 audits in the first year that is roughly 58 hours of auditor time returned to the team.
+Report generation dropped from twenty minutes to five. Across 234 audits in the first year that is roughly 58 hours of auditor time returned to the team. In November 2026 eight auditors worked in the panel, and it held 261 audits — of 194 websites and 67 mobile apps — with over 6,900 described errors and over 120 assessed accessibility statements. Nautil offers the same panel to other audit teams as Nautil Control.
 `,
     },
     images: [
       {
-        src: "/projects/panel-nautil/p1.webp",
+        src: "/projects/panel-audytow-cyfrowych/error-list.jpg",
         caption: {
-          pl: "Pulpit: skróty do audytów w toku, liczniki i aktywność zespołu w ostatnim półroczu z podziałem na statusy. Nazwy audytów zamazane.",
-          en: "The dashboard: shortcuts to audits in progress, counters, and six months of team activity broken down by status. Audit names blurred.",
+          pl: "Lista błędów audytu: liczniki według wagi i błędy pogrupowane według zasad WCAG — z numerem, obszarem strony, miniaturą zrzutu i stanem naprawy. Nad tabelą skaner automatyczny i narzędzia AI.",
+          en: "The audit's error list: counters by severity and errors grouped by WCAG principle — with a number, page area, screenshot thumbnail and fix status. Above the table, the automatic scanner and the AI tools.",
         },
       },
       {
-        src: "/projects/panel-nautil/p2.webp",
+        src: "/projects/panel-audytow-cyfrowych/error-dialog.webp",
         caption: {
-          pl: "Lista klientów z liczbą audytów i ich stanem. Znacznik przy pierwszym wierszu oznacza klienta powiązanego z Odoo.",
-          en: "The client list with the number of audits and their state. The tag on the first row marks a client linked to Odoo.",
+          pl: "Okno błędu: zrzuty strony z zaznaczeniem, kryteria WCAG, waga, obszar i rola osoby, która ma błąd naprawić. Opis i sposób naprawy napisało AI, audytor je sprawdza.",
+          en: "An error window: annotated page screenshots, WCAG criteria, severity, area and the role of whoever should fix it. The description and fix guidance were written by AI; the auditor reviews them.",
         },
       },
       {
-        src: "/projects/panel-nautil/p3.webp",
+        src: "/projects/panel-audytow-cyfrowych/criteria.webp",
         caption: {
-          pl: "Wszystkie 223 audyty w jednym miejscu: status zmieniany bez wchodzenia w audyt, licznik błędów i niespełnionych kryteriów, skrót do folderu z plikami.",
-          en: "All 223 audits in one place: status changed without opening the audit, counters of errors and unmet criteria, and a shortcut to the file folder.",
+          pl: "Kryteria sukcesu WCAG 2.2 AA przeliczane z listy błędów: spełnione, niespełnione i niedotyczące, z błędami przypisanymi do każdego kryterium.",
+          en: "WCAG 2.2 AA success criteria recalculated from the error list: met, not met and not applicable, with the errors assigned to each criterion.",
         },
       },
       {
-        src: "/projects/panel-nautil/p4.webp",
+        src: "/projects/panel-audytow-cyfrowych/statement-check.webp",
         caption: {
-          pl: "Dane audytu: konfiguracja szablonu raportu, platforma, generowanie tekstów alternatywnych i VPAT, umowa do wglądu tylko dla audytorów. U góry powiązanie audytu z zadaniem w Odoo.",
-          en: "Audit data: report template configuration, platform, alt-text and VPAT generation, and the contract visible to auditors only. At the top, linking the audit to a task in Odoo.",
+          pl: "Automatyczne sprawdzenie deklaracji dostępności: braki w elementach wymaganych przez art. 10 ustawy i w strukturze deklaracji. Werdykt, który trafia do raportu, zatwierdza audytor.",
+          en: "Automatic check of an accessibility statement: gaps in the elements required by Article 10 of the Polish act and in the statement's structure. The verdict that goes into the report is approved by the auditor.",
         },
       },
       {
-        src: "/projects/panel-nautil/p5.webp",
+        src: "/projects/panel-audytow-cyfrowych/recipient-summary.webp",
         caption: {
-          pl: "Tabela kryteriów sukcesu dla wybranego zestawu — tutaj WCAG 2.2 AA. Statusy można przeliczyć z listy błędów, a kryteria spoza zakresu audytu są wygaszone.",
-          en: "The success-criteria table for the selected set — here WCAG 2.2 AA. Statuses can be recomputed from the error list, and criteria outside the audit's scope are dimmed.",
+          pl: "Wynik audytu w panelu klienta: procent zgodności, rozkład wag błędów i najczęściej naruszane wytyczne — te same dane co u audytora, tylko do odczytu.",
+          en: "The audit result in the client panel: the conformance percentage, the severity breakdown and the most frequently failed guidelines — the same data the auditor sees, read-only.",
         },
       },
       {
-        src: "/projects/panel-nautil/p6.webp",
+        src: "/projects/panel-audytow-cyfrowych/recipient-overview.webp",
         caption: {
-          pl: "Główny ekran pracy audytora: błędy pogrupowane po zasadach WCAG, waga i status zmieniane jednym kliknięciem, obok automatyczne skanowanie i narzędzia AI.",
-          en: "The auditor's main working screen: errors grouped by WCAG principle, weight and status changed in one click, with automatic scanning and AI tools alongside.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p7.webp",
-        caption: {
-          pl: "Pojedynczy błąd. Pola uzupełnione przez AI są oznaczone i podświetlone, a błąd zostaje opisany jako niesprawdzony, dopóki audytor ich nie zatwierdzi.",
-          en: "A single error. Fields filled in by AI are marked and highlighted, and the error stays flagged as unchecked until an auditor confirms them.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p8.webp",
-        caption: {
-          pl: "Ocena zgodności z normą EN 301 549 — rozdziały 4 i 11, wymagane przy audytach dla administracji. Wstępne oceny i uzasadnienia generuje AI, werdykt zatwierdza audytor.",
-          en: "Conformance assessment against EN 301 549 — chapters 4 and 11, required for public-sector audits. AI drafts the ratings and justifications; the auditor approves the verdict.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p9.webp",
-        caption: {
-          pl: "Ocena deklaracji dostępności pod kątem art. 10 ustawy. Automat sprawdza wymogi techniczne, ale werdykt trafiający do raportu zawsze zatwierdza audytor.",
-          en: "Assessment of the accessibility statement against article 10 of the act. The checker handles the technical requirements, but the verdict that goes into the report is always the auditor's.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p10.webp",
-        caption: {
-          pl: "Podsumowanie audytu: udział spełnionych kryteriów, rozkład wagi błędów i dziesięć najczęściej naruszanych wytycznych.",
-          en: "Audit summary: the share of criteria met, the distribution of error weights, and the ten most frequently violated guidelines.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p11.webp",
-        caption: {
-          pl: "Monitoring AI: koszt i liczba wywołań w miesiącu, w rozbiciu na audytorów i typy zadań — widać, ile realnie kosztuje wsparcie modelu. Nazwiska audytorów zamazane.",
-          en: "AI monitoring: monthly cost and call count broken down by auditor and task type — the real cost of model support is visible. Auditor names blurred.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p12.webp",
-        caption: {
-          pl: "Panel klienta — osobne konto dla audytowanej instytucji. Widzi w nim tylko swoje audyty, liczbę błędów do poprawy i najnowsze pliki do pobrania. Nazwa klienta i tytuły plików zamazane.",
-          en: "The client panel — a separate account for the audited organisation. It shows only their own audits, the number of errors to fix and the latest files to download. Client name and file titles blurred.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p13.webp",
-        caption: {
-          pl: "Ten sam audyt oczami klienta: procent spełnionych kryteriów, rozkład wagi błędów i najczęściej naruszane wytyczne — te same dane co u audytora, tylko do odczytu.",
-          en: "The same audit through the client's eyes: the share of criteria met, the distribution of error weights and the most-violated guidelines — the same data the auditor sees, read-only.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p14.webp",
-        caption: {
-          pl: "Lista błędów udostępniona klientowi. O tym, kiedy błędy stają się dla niego widoczne, decyduje przełącznik po stronie audytora.",
-          en: "The error list shared with the client. A toggle on the auditor's side decides when those errors become visible to them.",
-        },
-      },
-      {
-        src: "/projects/panel-nautil/p15.webp",
-        caption: {
-          pl: "Pliki klienta: raport PDF z numerem wersji, deklaracja dostępności i arkusz z błędami — do pobrania pojedynczo albo wszystkie naraz. Nazwy plików zamazane.",
-          en: "The client's files: the PDF report with its version number, the accessibility statement and the error spreadsheet — downloadable one by one or all at once. File names blurred.",
+          pl: "Zestawienie audytów w panelu klienta: mediana zgodności, błędy oznaczone jako naprawione i postęp napraw w każdym audycie.",
+          en: "The summary of audits in the client panel: median conformance, errors marked as fixed and the fixing progress of each audit.",
         },
       },
     ],
+    imagesNote: {
+      pl: "Zrzuty z wersji demonstracyjnej, z przykładowymi danymi.",
+      en: "Screenshots from the demo version, with sample data.",
+    },
     liveUrl: "https://panel.nautil.pl",
     repoIsPrivate: true,
   },
@@ -435,15 +377,18 @@ Report generation dropped from twenty minutes to five. Across 234 audits in the 
     ],
     metrics: [
       {
-        value: "196",
+        value: "192",
         label: {
-          pl: "członków obsługiwanych w systemie",
-          en: "members handled in the system",
+          pl: "firmy członkowskie w bazie",
+          en: "member companies in the database",
         },
       },
       {
-        value: "31",
-        label: { pl: "zgłoszeń kandydatów", en: "membership applications" },
+        value: "3 h → 3 s",
+        label: {
+          pl: "na komplet dokumentów przy przyjęciu członka",
+          en: "to prepare the documents when admitting a member",
+        },
       },
       {
         value: "33",
@@ -458,129 +403,96 @@ Report generation dropped from twenty minutes to five. Across 234 audits in the 
       pl: `
 ### Punkt wyjścia
 
-Izba prowadziła sprawy członkowskie ręcznie: dokumenty w Wordzie, numeracja zgłoszeń pilnowana na piechotę, komunikacja rozsypana po skrzynkach mailowych. Przy stu dziewięćdziesięciu sześciu członkach to przestaje się skalować.
+Izba prowadziła sprawy członkowskie ręcznie: dokumenty w Wordzie, numeracja zgłoszeń pilnowana na piechotę, komunikacja rozsypana po skrzynkach mailowych. Przy blisko dwustu firmach członkowskich to przestaje się skalować.
 
 ### Co zbudowałem
 
-**Nabór.** Kandydat wypełnia formularz, system generuje deklarację w PDF. Kandydat podpisuje ją podpisem kwalifikowanym i odsyła, a aplikacja weryfikuje obecność podpisu, zanim zgłoszenie trafi do administratora. Przyjęcie kandydata to jedno kliknięcie: dokumenty, konto i dane dostępowe powstają automatycznie.
+**Nabór.** Kandydat wypełnia formularz, system generuje deklarację w PDF. Kandydat podpisuje ją podpisem kwalifikowanym i odsyła, a aplikacja weryfikuje obecność podpisu, zanim zgłoszenie trafi do administratora. Przyjęcie kandydata to jedno kliknięcie: panel nadaje numer członka, składa komplet pism PDF z datą uchwały, zakłada konto z danymi dostępowymi i wysyła wszystko z mailem powitalnym — trzy sekundy zamiast trzech godzin pracy biura.
 
-**Masowa wysyłka.** Maile do wszystkich członków idą przez kolejkę na Redisie, obsługiwaną przez osobny proces. Jest log wysyłek i wznawianie po restarcie — wysyłka do dwustu odbiorców nie może zależeć od tego, czy ktoś nie zrestartuje serwera w złym momencie.
+**Komunikaty i masowa wysyłka.** Komunikat przechodzi od szkicu przez zatwierdzenie do wysyłki i dostaje numer, a roczny spis składa się sam. Maile do wszystkich członków idą przez kolejkę na Redisie, obsługiwaną przez osobny proces. Jest log wysyłek i wznawianie po restarcie — wysyłka do dwustu odbiorców nie może zależeć od tego, czy ktoś nie zrestartuje serwera w złym momencie.
 
-**Wydarzenia i certyfikaty.** Rejestracje z progami cenowymi, statusy płatności, mailingi do uczestników. Osobny moduł certyfikatów z własną numeracją, która musi być ciągła i niepowtarzalna.
+**Wydarzenia i certyfikaty.** Rejestracje z ceną, którą panel ustala sam po NIP-ie firmy — dla członków, dla pozostałych i z pulą bezpłatnych miejsc na firmę — do tego lista rezerwowa, statusy płatności i mailingi do uczestników. Certyfikaty dla wszystkich uczestników naraz, z własną numeracją, która musi być ciągła i niepowtarzalna, i z poprawną odmianą „uczestniczył / uczestniczyła”.
 
 **Integracja ze stroną klienta.** Napisałem wtyczkę do WordPressa, która pobiera z panelu listę członków i zapisy na wydarzenia i pokazuje je na publicznej stronie izby. Dane są dzięki temu w jednym miejscu, a strona nie wymaga ręcznej aktualizacji.
 
 ### Jak pracowałem
 
 To projekt na zamówienie klienta zewnętrznego. Brałem udział w przygotowaniu oferty i prowadzę bieżące ustalenia bezpośrednio z izbą — bez pośrednika po drodze.
+
+Projekt zrobiony dla jednej izby stał się produktem: Nautil oferuje go innym izbom i stowarzyszeniom jako Nautil Hub.
 `,
       en: `
 ### Starting point
 
-The association ran its membership by hand: Word documents, application numbering tracked manually, communication scattered across mailboxes. At a hundred and ninety-six members that stops scaling.
+The association ran its membership by hand: Word documents, application numbering tracked manually, communication scattered across mailboxes. At close to two hundred member companies that stops scaling.
 
 ### What I built
 
-**Applications.** A candidate fills in a form and the system generates a declaration as a PDF. The candidate signs it with a qualified e-signature and sends it back, and the application verifies that the signature is present before the submission reaches an administrator. Admitting a member is one click: documents, an account and the credentials are created automatically.
+**Applications.** A candidate fills in a form and the system generates a declaration as a PDF. The candidate signs it with a qualified e-signature and sends it back, and the application verifies that the signature is present before the submission reaches an administrator. Admitting a member is one click: the panel assigns a member number, assembles the full set of PDF letters with the resolution date, creates the account with its credentials and sends it all with a welcome email — three seconds instead of three hours of office work.
 
-**Bulk mail.** Messages to all members go through a Redis-backed queue handled by a separate worker process, with a send log and resumption after a restart — a send to two hundred recipients cannot depend on nobody restarting the server at the wrong moment.
+**Announcements and bulk mail.** An announcement goes from draft through approval to sending and gets a number, and the yearly index builds itself. Messages to all members go through a Redis-backed queue handled by a separate worker process, with a send log and resumption after a restart — a send to two hundred recipients cannot depend on nobody restarting the server at the wrong moment.
 
-**Events and certificates.** Registrations with pricing tiers, payment statuses, mailings to attendees. A separate certificates module with its own numbering, which has to stay continuous and unique.
+**Events and certificates.** Registrations priced by the panel itself from the company's tax ID — member rate, non-member rate and a pool of free places per company — plus a waiting list, payment statuses and mailings to attendees. Certificates for all attendees at once, with their own numbering, which has to stay continuous and unique, and the correct grammatical gender in the Polish wording.
 
 **Integration with the client's website.** I wrote a WordPress plugin that pulls the member list and event sign-ups from the panel and displays them on the association's public site, so the data lives in one place and the website needs no manual updating.
 
 ### How I worked
 
 This was built to order for an external client. I took part in preparing the offer and handle day-to-day arrangements directly with the association, with no intermediary.
+
+A project built for one association became a product: Nautil offers it to other chambers and associations as Nautil Hub.
 `,
     },
     images: [
       {
-        src: "/projects/pisil-panel/1.webp",
+        src: "/projects/panel-izby/submissions.jpg",
         caption: {
-          pl: "Wejście dla kandydata: deklaracja członkowska, wniosek o patronat i dwie ankiety konkursowe.",
-          en: "The candidate's entry point: a membership declaration, a patronage request and two competition surveys.",
+          pl: "Panel biura izby: liczba zgłoszeń, członków i plików wspólnych, zakładki modułów i zgłoszenia ze statusami — w trakcie, zweryfikowane, przyjęte.",
+          en: "The association office's panel: the number of applications, members and shared files, module tabs and applications with their status — in progress, verified, accepted.",
         },
       },
       {
-        src: "/projects/pisil-panel/2.webp",
+        src: "/projects/panel-izby/forms.jpg",
         caption: {
-          pl: "Deklaracja członkowska w pięciu krokach, z zapisem postępu. Żółty pasek to tryb deweloperski — wypełnia formularz danymi testowymi.",
-          en: "The membership declaration in five steps, with progress saved. The yellow bar is developer mode — it fills the form with test data.",
+          pl: "Platforma formularzy izby: deklaracja członkowska, wniosek o patronat i dwie ankiety konkursowe — każdy formularz z własnym obiegiem.",
+          en: "The association's forms platform: a membership declaration, a patronage request and two competition surveys — each form with its own workflow.",
         },
       },
       {
-        src: "/projects/pisil-panel/3.webp",
+        src: "/projects/panel-izby/declaration.webp",
         caption: {
-          pl: "Obieg podpisu: kandydat pobiera PDF, podpisuje go podpisem kwalifikowanym i odsyła. System sprawdza obecność podpisu, zanim zgłoszenie trafi do izby.",
-          en: "The signature flow: the candidate downloads the PDF, signs it with a qualified e-signature and sends it back. The system checks the signature is there before the submission reaches the association.",
+          pl: "Deklaracja członkowska w pięciu krokach, z zapisem postępu.",
+          en: "The membership declaration in five steps, with progress saved.",
         },
       },
       {
-        src: "/projects/pisil-panel/4.webp",
+        src: "/projects/panel-izby/events.webp",
         caption: {
-          pl: "Panel administracyjny: lista zgłoszeń ze statusami, a pod rozwiniętym wierszem pliki kandydata i dokumenty wygenerowane przy przyjęciu. Dane firm zamazane.",
-          en: "The admin panel: submissions with their statuses, and under an expanded row the candidate's files and the documents generated on admission. Company data blurred.",
+          pl: "Szkolenia i konferencje: status, termin, limit miejsc i liczba zgłoszeń przy każdym wydarzeniu.",
+          en: "Trainings and conferences: status, date, seat limit and number of registrations for each event.",
         },
       },
       {
-        src: "/projects/pisil-panel/5.webp",
+        src: "/projects/panel-izby/event-registrations.webp",
         caption: {
-          pl: "Strefa członkowska od strony izby: pliki wspólne dla wszystkich i pliki przypisane do konkretnego członka.",
-          en: "The members' area as the association sees it: files shared with everyone and files attached to one specific member.",
+          pl: "Zapisy na konferencję: potwierdzone zgłoszenia, lista rezerwowa i wpłaty. Cenę — dla członka albo bezpłatną z puli firmy — panel ustala sam po NIP-ie.",
+          en: "Conference registrations: confirmed sign-ups, the waiting list and payments. The panel sets the price — member rate or a free place from the company's pool — from the tax ID.",
         },
       },
       {
-        src: "/projects/pisil-panel/6.webp",
+        src: "/projects/panel-izby/member-panel.webp",
         caption: {
-          pl: "Ten sam zestaw widziany przez członka: jego dokumenty przyjęcia, pliki wspólne izby i spis komunikatów.",
-          en: "The same set seen by the member: their admission documents, the association's shared files and the list of announcements.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/7.webp",
-        caption: {
-          pl: "Ręczne dodanie zgłoszenia, dla spraw przysłanych pocztą. Status początkowy decyduje, co system zrobi dalej: sam zapis, wygenerowanie komunikatu albo założenie konta członka.",
-          en: "Adding a submission by hand, for cases that arrived by post. The initial status decides what the system does next: just record it, generate an announcement, or create the member's account.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/8.webp",
-        caption: {
-          pl: "Potwierdzenie weryfikacji wprost mówi, co się wydarzy — łącznie z masową wysyłką do wszystkich członków. Odznaczenie pola zatrzymuje maile i zostawia sam dokument.",
-          en: "The verification dialog spells out what will happen — including the bulk send to every member. Unticking the box stops the mail and leaves just the document.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/9.webp",
-        caption: {
-          pl: "Moduł wydarzeń: czterdzieści szkoleń i konferencji ze statusem szkicu lub publikacji, limitem miejsc i licznikiem zgłoszeń.",
-          en: "The events module: forty trainings and conferences, each draft or published, with a seat limit and a sign-up counter.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/10.webp",
-        caption: {
-          pl: "To samo wydarzenie na publicznej stronie izby. Treść i zapisy pobiera z panelu wtyczka do WordPressa, a licznik wolnych miejsc schodzi z limitu ustawionego przy wydarzeniu.",
-          en: "The same event on the association's public site. A WordPress plugin pulls the content and sign-ups from the panel, and the free-places counter counts down from the limit set on the event.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/11.webp",
-        caption: {
-          pl: "Formularz zapisu. Członkostwo rozpoznawane jest po NIP-ie firmy i to ono decyduje o cenie; osobne pole przyjmuje adres uczestnika, gdy zgłasza go kto inny.",
-          en: "The sign-up form. Membership is recognised by the company's tax ID and that decides the price; a separate field takes the attendee's address when someone else registers them.",
-        },
-      },
-      {
-        src: "/projects/pisil-panel/12.webp",
-        caption: {
-          pl: "Zgłoszenia na jedno wydarzenie: poziom cenowy i kwota wynikające z NIP-u firmy, status płatności i rejestracji, licznik pozycji do sprawdzenia. Obok eksport do Excela i wysyłka maila do zapisanych. Dane uczestników zamazane.",
-          en: "Sign-ups for a single event: the price tier and amount that follow from the company's tax ID, payment and registration status, and a counter of entries to review. Next to them, an Excel export and a mailing to everyone registered. Participant data blurred.",
+          pl: "Panel członka: prośba o sprawdzenie danych firmy, pliki indywidualne — dokumenty przyjęcia, faktura za składkę — i pliki wspólne izby.",
+          en: "The member panel: a request to check the company details, individual files — admission documents, the membership fee invoice — and the association's shared files.",
         },
       },
     ],
-    liveUrl: "https://panel.pisil.pl",
+    imagesNote: {
+      pl: "Zrzuty z wersji demonstracyjnej, z przykładowymi danymi.",
+      en: "Screenshots from the demo version, with sample data.",
+    },
+    liveUrl: "https://panel-izba.nautil.pl/",
+    liveIsOpen: true,
     repoIsPrivate: true,
   },
 
@@ -766,7 +678,7 @@ This is the least code-heavy of my projects and the one that reached furthest be
     },
     images: [
       {
-        src: "/projects/pasmanteria/sklep-1.webp",
+        src: "/projects/pasmanteria/sklep-1.jpg",
         caption: {
           pl: "Strona główna. Nad katalogiem informacja, że hurtownia sprzedaje wyłącznie podmiotom gospodarczym.",
           en: "Home page. A notice above the catalogue states the wholesaler sells to businesses only.",

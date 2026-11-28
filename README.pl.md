@@ -53,7 +53,8 @@ Pola, które warto wypełnić świadomie:
 
 - `metrics` — liczby, nie opisy funkcji. To one niosą treść na liście i w nagłówku case study.
 - `body` — markdown w układzie: punkt wyjścia → co zbudowałem → efekt.
-- `images[].caption` — podpis pod zrzutem. Zrzut bez podpisu wymaga od czytelnika zgadywania, co ogląda.
+- `images[].caption` — podpis pod zrzutem. Zrzut bez podpisu wymaga od czytelnika zgadywania, co ogląda. Pierwszy zrzut trafia też na obrazek podglądu linku.
+- `imagesNote` — linijka nad galerią, np. że zrzuty są z wersji demo z przykładowymi danymi.
 - `liveIsOpen` — `true` tylko wtedy, gdy da się kliknąć i użyć bez logowania. Wtedy przycisk jest wyróżniony.
 
 ## System projektowy
@@ -79,5 +80,7 @@ npm run dev
 ```bash
 npm run build
 ```
+
+Budowanie tworzy obrazki podglądu linków i pobiera do nich kroje z Google Fonts. Jeśli kończy się tam błędem `fetch failed` / `ETIMEDOUT`, Node zrezygnował z połączenia po domyślnych 250 ms na próbę (wolne łącze albo sieć bez IPv6) — buduj z dłuższym limitem: `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000 npm run build`.
 
 Adres strony, od którego liczą się adresy kanoniczne i adresy obrazków podglądu, ustawia zmienna `NEXT_PUBLIC_SITE_URL` (domyślnie `https://portfolio.brezit.pl`). Innych zmiennych nie ma.

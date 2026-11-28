@@ -1,10 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { extname, join } from "node:path";
 import { OG_SIZE, ogCard } from "@/components/og-card";
 import { personalInfo, projects, type Locale } from "@/data/portfolio";
 import { SITE_HOST } from "@/lib/site";
 
-// Podgląd linku do strony projektu w układzie wpisu z listy projektów: tytuł, jednozdaniowe podsumowanie i trzy
-// pierwsze liczby — te same co na stronie głównej. Zrzutu ekranu tu nie ma: zrzuty są w WebP, a LinkedIn w
-// dokumentacji wymienia tylko JPG, PNG i GIF (testy z 2024–2026 dają sprzeczne wyniki).
+// Podgląd linku do strony projektu: tytuł, trzy pierwsze liczby (te same co na liście projektów) i pierwszy zrzut
+// ekranu z galerii, wklejony w obrazek PNG. LinkedIn w dokumentacji wymienia dla obrazka podglądu tylko JPG, PNG
+// i GIF (testy z 2024–2026 dają dla WebP sprzeczne wyniki), więc samego pliku zrzutu nie podajemy jako podglądu.
+// Pierwszy zrzut projektu musi być w JPG albo PNG: silnik obrazków wbudowany w Next 16.1 (@vercel/og 0.7) wywraca
+// się na WebP („u2 is not iterable”) — przy WebP karta pokazuje zamiast zrzutu podsumowanie projektu.
 
 export const alt = "Projekt — Bartosz Rezmer";
 export const size = OG_SIZE;
@@ -16,17 +20,26 @@ export function generateStaticParams() {
   return (["pl", "en"] as Locale[]).flatMap((locale) => projects.map((project) => ({ locale, id: project.id })));
 }
 
+const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg" };
+
 export default async function Image({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   const l = (locale === "en" ? "en" : "pl") as Locale;
   const project = projects.find((candidate) => candidate.id === id);
-  const title = project ? project.title[l] : personalInfo.name;
+  const first = project?.images[0];
+  const mime = first ? MIME[extname(first.src).toLowerCase()] : undefined;
+  const screenshot =
+    first && mime
+      ? `data:${mime};base64,${(await readFile(join(process.cwd(), "public", first.src))).toString("base64")}`
+      : undefined;
   return ogCard({
     label: `Portfolio · ${personalInfo.name}`,
     site: SITE_HOST,
-    title,
-    titleSize: title.length > 34 ? 54 : 62,
-    lines: project ? [project.summary[l]] : [],
+    title: project ? project.title[l] : personalInfo.name,
+    titleSize: 46,
+    /* bez zrzutu (projekt bez galerii) zamiast niego jednozdaniowe podsumowanie */
+    lines: project && !screenshot ? [project.summary[l]] : [],
     metrics: project ? project.metrics.slice(0, 3).map((metric) => ({ value: metric.value, label: metric.label[l] })) : [],
+    screenshot,
   });
 }

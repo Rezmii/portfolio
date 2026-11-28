@@ -12,6 +12,7 @@ export const OG_SIZE = { width: 1200, height: 630 };
 /* barwy z @theme w src/app/globals.css */
 const COLORS = {
   paper: "#f5f2eb",
+  paperSunk: "#ece7dc",
   ink: "#17191d",
   inkSoft: "#575c66",
   inkFaint: "#8e939e",
@@ -40,6 +41,7 @@ export async function ogCard({
   lines = [],
   metrics = [],
   photo,
+  screenshot,
 }: {
   /** lewa strona paska, wersalikami */
   label: string;
@@ -53,6 +55,8 @@ export async function ogCard({
   metrics?: OgMetric[];
   /** zdjęcie jako adres data: */
   photo?: string;
+  /** zrzut ekranu jako adres data: — wtedy liczby idą w kolumnie pod tytułem, a zrzut stoi po prawej */
+  screenshot?: string;
 }) {
   const text = [label, site, title, role ?? "", ...lines, ...metrics.flatMap((metric) => [metric.value, metric.label])].join(" ");
   /* wersaliki rysuje textTransform, więc w wycinku kroju muszą być też wielkie litery */
@@ -147,21 +151,33 @@ export async function ogCard({
               </div>
             ))}
             {metrics.length > 0 ? (
-              <div style={{ display: "flex", marginTop: 34 }}>
-                {metrics.map((metric) => (
+              <div style={{ display: "flex", flexDirection: screenshot ? "column" : "row", marginTop: screenshot ? 30 : 34 }}>
+                {metrics.map((metric, index) => (
                   <div
                     key={metric.value + metric.label}
-                    style={{ display: "flex", flexDirection: "column", width: 320, marginRight: 32 }}
+                    style={
+                      screenshot
+                        ? { display: "flex", flexDirection: "column", marginTop: index > 0 ? 22 : 0 }
+                        : { display: "flex", flexDirection: "column", width: 320, marginRight: 32 }
+                    }
                   >
-                    <div style={{ display: "flex", fontFamily: "Newsreader", fontSize: 50, lineHeight: 1, color: COLORS.accent }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        fontFamily: "Newsreader",
+                        fontSize: screenshot ? 42 : 50,
+                        lineHeight: 1,
+                        color: COLORS.accent,
+                      }}
+                    >
                       {metric.value}
                     </div>
                     <div
                       style={{
                         display: "flex",
-                        marginTop: 12,
+                        marginTop: screenshot ? 8 : 12,
                         fontFamily: "Plex Mono",
-                        fontSize: 18,
+                        fontSize: screenshot ? 16 : 18,
                         lineHeight: 1.35,
                         letterSpacing: 1.5,
                         textTransform: "uppercase",
@@ -197,6 +213,25 @@ export async function ogCard({
                 height={320}
                 style={{ objectFit: "cover", objectPosition: "top", filter: "grayscale(35%)" }}
               />
+            </div>
+          ) : null}
+
+          {screenshot ? (
+            /* zrzut ekranu jak miniatura w galerii projektu: 16:10, przycięty od góry, w cienkiej ramce */
+            <div
+              style={{
+                display: "flex",
+                width: 560,
+                height: 350,
+                marginLeft: 48,
+                border: `2px solid ${COLORS.rule}`,
+                borderRadius: 4,
+                overflow: "hidden",
+                background: COLORS.paperSunk,
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renderuje zwykły <img> */}
+              <img src={screenshot} alt="" width={556} height={346} style={{ objectFit: "cover", objectPosition: "top" }} />
             </div>
           ) : null}
         </div>

@@ -10,9 +10,11 @@ interface Props {
   images: ProjectImage[];
   locale: Locale;
   projectTitle: string;
+  /** podpis pod nagłówkiem galerii, np. że zrzuty są z wersji demo */
+  note?: string;
 }
 
-export function Gallery({ images, locale, projectTitle }: Props) {
+export function Gallery({ images, locale, projectTitle, note }: Props) {
   const [open, setOpen] = useState<number | null>(null);
 
   const close = useCallback(() => setOpen(null), []);
@@ -59,6 +61,7 @@ export function Gallery({ images, locale, projectTitle }: Props) {
           {ui.galleryHint[locale]}
         </span>
       </div>
+      {note ? <p className="-mt-2 mb-6 text-[0.82rem] leading-relaxed text-ink-faint">{note}</p> : null}
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-7">
         {images.map((image, index) => {

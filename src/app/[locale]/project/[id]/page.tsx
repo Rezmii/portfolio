@@ -176,6 +176,7 @@ export default async function ProjectPage({
           images={project.images}
           locale={locale}
           projectTitle={project.title[locale]}
+          note={project.imagesNote?.[locale]}
         />
 
         {/* ---------------- nawigacja na dole ---------------- */}

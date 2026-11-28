@@ -8,7 +8,7 @@ A bilingual portfolio site: case studies of the systems I build for an accessibi
 
 ## Why it looks like this
 
-A portfolio for someone whose work sits behind a login is a writing problem before it is a design problem. So every project page follows the same shape — starting point, what I built, outcome — and leads with numbers instead of a feature list. Screenshots carry captions, because a screenshot without one asks the reader to guess what they are looking at, and client data in them is blurred.
+A portfolio for someone whose work sits behind a login is a writing problem before it is a design problem. So every project page follows the same shape — starting point, what I built, outcome — and leads with numbers instead of a feature list. Screenshots carry captions, because a screenshot without one asks the reader to guess what they are looking at. Where a product has a demo version, the screenshots come from it, with sample data instead of client data, and the page says so above the gallery.
 
 ## Stack
 
@@ -32,6 +32,8 @@ npm run dev
 Then open `http://localhost:3000` — `/` redirects to `/pl`.
 
 Other scripts: `npm run build` (production build), `npm run start` (serve that build), `npm run lint`.
+
+The build renders the link-preview images and downloads the fonts for them from Google Fonts. If it fails with `fetch failed` / `ETIMEDOUT` there, Node gave up connecting after its default 250 ms per attempt (a slow connection, or a network without IPv6). Build with a longer attempt timeout: `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=2000 npm run build`.
 
 ### Environment
 
@@ -77,7 +79,8 @@ The fields worth filling in deliberately:
 
 - `metrics` — numbers, not feature descriptions. They carry the weight on the index and at the top of the case study.
 - `body` — markdown, in this order: starting point → what I built → outcome.
-- `images[].caption` — printed under the screenshot and reused as its alt text.
+- `images[].caption` — printed under the screenshot and reused as its alt text. The first image is also used in the link-preview image.
+- `imagesNote` — a line above the gallery, e.g. that the screenshots come from a demo version with sample data.
 - `liveIsOpen` — `true` only when the link can be clicked and used without logging in. That promotes the button on the page.
 
 ## Two languages, one file
