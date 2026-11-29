@@ -41,11 +41,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const pl = locale === "pl";
   const title = "Bartosz Rezmer — Software Developer";
-  /* pierwsze zdanie jak „O mnie” na LinkedInie (stan 28.11.2026); opis EN musi mieć co najmniej 100 znaków,
+  /* pierwsze zdanie jak „Kim jestem” w ofercie i „O mnie” na LinkedInie (29.11.2026); opis EN musi mieć co najmniej 100 znaków,
      inaczej LinkedIn Post Inspector ostrzega */
   const description = pl
-    ? "Oprogramowanie dla firm: panele webowe, aplikacje mobilne do pracy w terenie i narzędzia, które generują dokumenty. Opisy projektów, liczby i zrzuty ekranu."
-    : "Software for businesses: web panels, mobile apps for field work and tools that generate documents. Project write-ups, numbers and screenshots.";
+    ? "Oprogramowanie dla firm: panele webowe, aplikacje mobilne do pracy w terenie i narzędzia, które same przygotowują dokumenty, a także integracje i wdrożenia AI. Opisy projektów, liczby i zrzuty ekranu."
+    : "Software for businesses: web panels, mobile apps for field work and tools that prepare documents on their own, as well as AI integrations and implementations. Project write-ups, numbers and screenshots.";
   return {
     /* adres strony, od którego Next liczy pełne adresy kanoniczne i obrazków podglądu (src/lib/site.ts) */
     metadataBase: new URL(SITE_URL),
