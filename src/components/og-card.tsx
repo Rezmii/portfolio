@@ -7,7 +7,10 @@ import { ImageResponse } from "next/og";
    mniejszy. Domyślny krój obrazków nie ma polskich liter (ą, ę, ż…), dlatego kroje strony pobieramy z Google Fonts
    przy budowaniu — tylko ze znakami, które są na obrazku. */
 
-export const OG_SIZE = { width: 1200, height: 630 };
+/* 1200×627 (1,91:1) — wymiar z dokumentacji LinkedIna. 28.11.2026 przy 1200×630 część podglądów projektów
+   LinkedIn zapamiętał w wersji 160 px (rozmyte); obrazki pobrane od razu po publikacji, kiedy nowe wdrożenie
+   jeszcze się rozchodziło. Po zmianie wyglądu: publikacja, kilka minut przerwy, potem Post Inspector. */
+export const OG_SIZE = { width: 1200, height: 627 };
 
 /* barwy z @theme w src/app/globals.css */
 const COLORS = {
