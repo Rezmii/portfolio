@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { projects, personalInfo, ui, type Locale } from "@/data/portfolio";
 import { LocaleSwitch } from "@/components/locale-switch";
 
@@ -39,18 +39,8 @@ export default async function Home({
               {personalInfo.intro[locale]}
             </p>
 
+            {/* CV jest w stopce, nie tutaj — strona przedstawia wykonawcę, nie kandydata (Bartosz, 18.11.2026) */}
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[0.78rem]">
-              <a
-                href={personalInfo.cv[locale]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-ink hover:text-accent transition-colors"
-              >
-                <FileText className="w-[0.95rem] h-[0.95rem]" />
-                <span className="border-b border-rule group-hover:border-accent transition-colors">
-                  {ui.cvLink[locale]}
-                </span>
-              </a>
               <a
                 href={`mailto:${personalInfo.email}`}
                 className="group inline-flex items-center gap-2 text-ink hover:text-accent transition-colors"
@@ -146,6 +136,14 @@ export default async function Home({
         <footer className="mt-16 pt-6 border-t border-rule flex flex-col sm:flex-row justify-between gap-4 font-mono text-[0.7rem] text-ink-faint">
           <p>{ui.footerNote[locale]}</p>
           <div className="flex gap-6">
+            <a
+              href={personalInfo.cv[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+            >
+              {ui.cvLink[locale]}
+            </a>
             <a
               href={personalInfo.github}
               target="_blank"

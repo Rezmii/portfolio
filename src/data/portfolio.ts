@@ -735,8 +735,8 @@ export const personalInfo = {
   cv: { pl: "/cv.pdf", en: "/cv-en.pdf" } as L,
   role: { pl: "Software Developer", en: "Software Developer" } as L,
   intro: {
-    pl: "Odpowiadam za całe oprogramowanie w firmie audytorskiej — od systemów audytowych i aplikacji mobilnej po strony i sklepy internetowe. Dwa z systemów, które zbudowałem, kupują klienci zewnętrzni. Z klientami rozmawiam bezpośrednio, od zebrania wymagań po późniejsze zmiany.",
-    en: "I am responsible for all software at an accessibility audit company — from audit systems and a field mobile app to websites and online stores. Two of the systems I built are sold to external clients. I work with clients directly, from gathering requirements through to later changes.",
+    pl: "Tworzę oprogramowanie dla firm: panele webowe, aplikacje mobilne do pracy w terenie i narzędzia, które same przygotowują dokumenty, a także integracje i wdrożenia AI. Dwa z systemów, które zbudowałem, kupują klienci zewnętrzni. Pracuję samodzielnie i z klientami rozmawiam bezpośrednio — od ustalenia wymagań po uruchomienie i późniejsze zmiany.",
+    en: "I build software for businesses: web panels, mobile apps for field work and tools that prepare documents on their own, as well as AI integrations and implementations. Two of the systems I built are sold to external clients. I work independently and deal with clients directly — from setting requirements through launch to the changes that come later.",
   } as L,
 };
 
