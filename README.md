@@ -103,7 +103,7 @@ Colours and type are defined once, in `@theme` in `globals.css`. Changing the ac
 
 ## Accessibility
 
-Written by someone who audits accessibility for a living, so:
+Written by someone who builds accessibility-audit software, so:
 
 - The image viewer is keyboard-operable — `Esc` closes it, arrow keys move between images
 - A visible focus outline on interactive elements, via a global `:focus-visible` rule
