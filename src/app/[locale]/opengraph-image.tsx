@@ -6,6 +6,9 @@ import { SITE_HOST } from "@/lib/site";
 
 // Podgląd linku do strony głównej (/pl, /en) w układzie jej nagłówka: imię i nazwisko, rola, linijka o zawartości
 // i zdjęcie — te same teksty co na stronie. LinkedIn bez obrazka podglądu odrzucał link w „Wyróżnionych” (08.2026).
+// Adres obrazka dostaje od Nexta dopisek ?<hash> liczony z treści TEGO pliku, nie z gotowego obrazka. LinkedIn
+// zapamiętuje podgląd po adresie, więc po zmianie wyglądu w og-card.tsx trzeba zmienić też ten plik (choćby
+// datę w tej linijce), inaczej LinkedIn zostanie przy starym obrazku. Ostatnio: 29.11.2026 (wymiar 1200×627).
 
 export const alt = `${personalInfo.name} — ${personalInfo.role.pl}`;
 export const size = OG_SIZE;

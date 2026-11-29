@@ -9,6 +9,9 @@ import { SITE_HOST } from "@/lib/site";
 // i GIF (testy z 2024–2026 dają dla WebP sprzeczne wyniki), więc samego pliku zrzutu nie podajemy jako podglądu.
 // Pierwszy zrzut projektu musi być w JPG albo PNG: silnik obrazków wbudowany w Next 16.1 (@vercel/og 0.7) wywraca
 // się na WebP („u2 is not iterable”) — przy WebP karta pokazuje zamiast zrzutu podsumowanie projektu.
+// Adres obrazka dostaje od Nexta dopisek ?<hash> liczony z treści TEGO pliku, nie z gotowego obrazka. LinkedIn
+// zapamiętuje podgląd po adresie, więc po zmianie wyglądu w og-card.tsx trzeba zmienić też ten plik (choćby
+// datę w tej linijce), inaczej LinkedIn zostanie przy starym obrazku. Ostatnio: 29.11.2026 (wymiar 1200×627).
 
 export const alt = "Projekt — Bartosz Rezmer";
 export const size = OG_SIZE;

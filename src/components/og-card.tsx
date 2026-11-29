@@ -9,7 +9,8 @@ import { ImageResponse } from "next/og";
 
 /* 1200×627 (1,91:1) — wymiar z dokumentacji LinkedIna. 28.11.2026 przy 1200×630 część podglądów projektów
    LinkedIn zapamiętał w wersji 160 px (rozmyte); obrazki pobrane od razu po publikacji, kiedy nowe wdrożenie
-   jeszcze się rozchodziło. Po zmianie wyglądu: publikacja, kilka minut przerwy, potem Post Inspector. */
+   jeszcze się rozchodziło. Po zmianie wyglądu: zmiana daty w obu plikach opengraph-image.tsx (od ich treści
+   zależy adres obrazka), publikacja, kilka minut przerwy, potem Post Inspector. */
 export const OG_SIZE = { width: 1200, height: 627 };
 
 /* barwy z @theme w src/app/globals.css */
